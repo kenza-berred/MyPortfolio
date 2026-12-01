@@ -105,6 +105,8 @@ dialog ul{padding-left:18px;font-size:12px;margin-bottom:14px;display:grid;gap:5
 dialog .tech{font-size:10px;color:var(--muted);margin-bottom:18px}
 dialog .row2{display:flex;gap:10px;flex-wrap:wrap}
 dialog .ghost{background:transparent;color:var(--ink);box-shadow:none}
+.demo-video{display:block;width:100%;aspect-ratio:16/9;margin:16px 0;border-radius:12px;background:#07111d;object-fit:contain}
+.video-note{font-size:11px;color:var(--muted);margin:-8px 0 16px}
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;padding:28px}.orb{justify-self:center;margin-top:20px}
   .cards,.contact{grid-template-columns:1fr}.proj,.proj:nth-child(n+4){grid-column:auto}
@@ -240,7 +242,7 @@ var FOCUS=[
 var P=[
 {n:'NeuroScan',c:['VISION · MLOPS','VISION · MLOPS'],d:['Brain tumor detection on MRI scans with YOLO11, shipped as a full MLOps pipeline.','Détection de tumeurs cérébrales sur IRM avec YOLO11, livrée avec un pipeline MLOps complet.'],
  b:[['YOLO11 fine-tuned on 1,100 MRI scans: 84% recall','Inference optimized with ONNX: 27% faster on CPU','DVC, MLflow, FastAPI, React, Docker Compose, GitHub Actions CI/CD'],['YOLO11 fine-tuné sur 1 100 IRM : rappel de 84 %','Inférence optimisée avec ONNX : 27 % plus rapide sur CPU','DVC, MLflow, FastAPI, React, Docker Compose, CI/CD GitHub Actions']],
- t:'Python · YOLO11 · PyTorch · ONNX · DVC · MLflow · FastAPI · Docker',g:'https://github.com/kenza-berred/brain-tumor-detection',img:'https://raw.githubusercontent.com/kenza-berred/brain-tumor-detection/main/docs/screenshots/scanner.png',alt:'NeuroScan MRI scanner application screenshot'},
+ t:'Python · YOLO11 · PyTorch · ONNX · DVC · MLflow · FastAPI · Docker',g:'https://github.com/kenza-berred/brain-tumor-detection',img:'assets/Capture d\'écran 2026-11-30 112655.png',fallbackImg:'https://raw.githubusercontent.com/kenza-berred/brain-tumor-detection/main/docs/screenshots/scanner.png',video:'assets/PROJET.mp4',alt:'NeuroScan MRI scanner application screenshot'},
 {n:'Bac Copilot SVT',c:['GENERATIVE AI · RAG','IA GÉNÉRATIVE · RAG'],d:['Multilingual RAG assistant with clickable, cited sources.','Assistant RAG multilingue avec citations cliquables vers les sources.'],
  b:[['129 documents and 5,061 passages indexed, with OCR for scanned PDFs','Three-branch LangGraph agent: sourced answers checked and auto-corrected against official grading schemes','Retrieval scored with Recall@k, MRR, nDCG; generation judged by LLM with human validation'],['129 documents et 5 061 passages indexés, avec OCR de PDF scannés','Agent LangGraph à trois branches : réponses sourcées, vérifiées et corrigées selon les barèmes officiels','Recherche évaluée avec Recall@k, MRR, nDCG ; génération évaluée par LLM-as-judge avec validation humaine']],
  t:'Python · LangGraph · LangChain · ChromaDB · BM25 · E5 multilingue · Tesseract',g:'https://github.com/kenza-berred/Bac-Copilot'},
@@ -277,7 +279,7 @@ function render(){
   $$('[data-p]').forEach(function(e){e.placeholder=S[e.dataset.p][L];e.setAttribute('aria-label',S[e.dataset.p][L])});
   $('#sb').textContent=S.send[L];$('#err').textContent='';
   lb.textContent=L?'EN':'FR';lb.setAttribute('aria-label',L?'Switch to English':'Passer en français');
-  $('#cards').innerHTML=P.map(function(p,i){return '<article class="proj'+(p.img?' has-shot':'')+'" data-i="'+i+'" tabindex="0" role="button">'+(p.img?'<img class="project-shot" src="'+p.img+'" alt="'+(p.alt||'Screenshot from '+p.n)+'" loading="lazy">':'')+'<span class="chip">'+p.c[L]+'</span><h3>'+p.n+'</h3><p>'+p.d[L]+'</p></article>'}).join('');
+  $('#cards').innerHTML=P.map(function(p,i){return '<article class="proj'+(p.img?' has-shot':'')+'" data-i="'+i+'" tabindex="0" role="button">'+(p.img?'<img class="project-shot" src="'+p.img+'"'+(p.fallbackImg?' onerror="this.onerror=null;this.src=\''+p.fallbackImg+'\'"':'')+' alt="'+(p.alt||'Screenshot from '+p.n)+'" loading="lazy">':'')+'<span class="chip">'+p.c[L]+'</span><h3>'+p.n+'</h3><p>'+p.d[L]+'</p></article>'}).join('');
   $('#focus').innerHTML=FOCUS.map(function(f){return '<li><span class="skill-copy"><b>'+f[0][L]+'</b><small>'+f[1][L]+'</small></span></li>'}).join('');
   $('#steps').innerHTML=X.map(function(x,i){return '<div class="step'+(i===stepOn?' on':'')+'" data-i="'+i+'" tabindex="0" role="button"><i>0'+(i+1)+'</i><h4>'+x[1].toUpperCase()+'</h4><small>'+x[0]+'</small><p>'+x[2][L]+'</p></div>'}).join('');
   $('#education-cards').innerHTML=EDU.map(function(x){return '<article class="education-item"><h3>'+x[1]+'</h3><small>'+x[0]+'</small><p>'+x[2][L]+'</p></article>'}).join('');
@@ -288,7 +290,7 @@ lb.onclick=function(){L=L?0:1;ls('lang',L?'fr':'en');render()};
 /* project modal */
 var dlg=$('#dlg');
 function open(i){var p=P[i];
-  dlg.innerHTML='<small>'+p.c[L]+'</small><h3>'+p.n+'</h3><p>'+p.d[L]+'</p><ul>'+p.b[L].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="tech">'+p.t+'</div><div class="row2">'+(p.g?'<a class="pill" target="_blank" rel="noopener" href="'+p.g+'">'+S.repo[L]+'</a>':'<span class="tech" style="align-self:center;margin:0">'+S.priv[L]+'</span>')+'<a class="pill ghost" href="#contact" data-go>'+S.touch[L]+'</a><button class="pill ghost" type="button" data-close>'+S.close[L]+'</button></div>';
+  dlg.innerHTML='<small>'+p.c[L]+'</small><h3>'+p.n+'</h3><p>'+p.d[L]+'</p>'+(p.video?'<video class="demo-video" controls playsinline preload="metadata" poster="'+(p.fallbackImg||p.img)+'"><source src="'+p.video+'" type="video/mp4"></video><div class="video-note">Demo video · Add the recording at <code>'+p.video+'</code> to enable playback.</div>':'')+'<ul>'+p.b[L].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="tech">'+p.t+'</div><div class="row2">'+(p.g?'<a class="pill" target="_blank" rel="noopener" href="'+p.g+'">'+S.repo[L]+'</a>':'<span class="tech" style="align-self:center;margin:0">'+S.priv[L]+'</span>')+'<a class="pill ghost" href="#contact" data-go>'+S.touch[L]+'</a><button class="pill ghost" type="button" data-close>'+S.close[L]+'</button></div>';
   dlg.showModal()}
 dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.hasAttribute('data-close')||e.target.hasAttribute('data-go'))dlg.close()});
 function act(e,fn){var t=e.target.closest('[data-i]');if(!t)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}fn(+t.dataset.i)}
