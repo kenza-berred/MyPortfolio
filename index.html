@@ -55,6 +55,7 @@ h1 em{font-style:normal;color:var(--accent);display:block}
 .proj:nth-child(4){background:linear-gradient(150deg,#6485a7,#344c66)}
 .proj:nth-child(5){background:radial-gradient(circle at 20% 30%,#8eafd0,transparent 40%),linear-gradient(150deg,#344f6d,#182a3e)}
 .project-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.proj[data-i="3"] .project-shot{object-fit:contain;background:#fff}
 .proj.has-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,31,47,.08) 15%,rgba(18,31,47,.28) 48%,rgba(18,31,47,.9) 100%);pointer-events:none}
 .chip{position:absolute;top:14px;left:16px;font-size:8px;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:#ffffff26}
 .proj h3,.proj p,.proj .chip{z-index:1}.proj h3{font:500 20px var(--serif)}.proj p{font-size:10px;opacity:.9;margin-top:4px}
@@ -251,7 +252,7 @@ var P=[
  t:'Python · Apache Spark · SHAP',g:'https://github.com/kenza-berred/phishing_multimodal',img:'https://raw.githubusercontent.com/kenza-berred/phishing_multimodal/main/results/figures/rq1_roc_curves.png',alt:'ROC curve figure from the phishing detection experiments'},
 {n:'Hammamet Beach app',c:['MOBILE · FULL-STACK','MOBILE · FULL-STACK'],d:['Guest mobile app and staff dashboard for a hotel — launching soon.','Application clients et tableau de bord du personnel pour un hôtel — déploiement prochain.'],
  b:[['Cross-platform mobile app plus a staff dashboard','Digitized room service, spa and restaurant info, activity program; per-service access control'],['Application mobile multiplateforme et tableau de bord du personnel','Room service, spa, restaurants et activités digitalisés ; contrôle d’accès par service']],
- t:'React Native · Expo · TypeScript · React · Vite · Supabase · PostgreSQL',g:''},
+ t:'React Native · Expo · TypeScript · React · Vite · Supabase · PostgreSQL',g:'',img:'assets/Inspected image.png',video:'assets/68e1fe72-e483-4335-8365-36fe8e09644d.mp4',alt:'Hammamet Beach Hotel logo'},
 {n:'MESA',c:['FULL-STACK · SAAS','FULL-STACK · SAAS'],d:['Reservation & CRM SaaS platform — launching soon.','Plateforme SaaS de réservation & CRM — déploiement prochain.'],
  b:[['Database design, authentication and access control for a booking platform'],['Conception de la base de données, authentification et contrôle d’accès pour une plateforme de réservation']],
  t:'JavaScript · Supabase · PostgreSQL · RLS',g:''}];
@@ -290,7 +291,7 @@ lb.onclick=function(){L=L?0:1;ls('lang',L?'fr':'en');render()};
 /* project modal */
 var dlg=$('#dlg');
 function open(i){var p=P[i];
-  dlg.innerHTML='<small>'+p.c[L]+'</small><h3>'+p.n+'</h3><p>'+p.d[L]+'</p>'+(p.video?'<video class="demo-video" controls playsinline preload="metadata" poster="'+(p.fallbackImg||p.img)+'"><source src="'+p.video+'" type="video/mp4"></video><div class="video-note">Demo video · Add the recording at <code>'+p.video+'</code> to enable playback.</div>':'')+'<ul>'+p.b[L].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="tech">'+p.t+'</div><div class="row2">'+(p.g?'<a class="pill" target="_blank" rel="noopener" href="'+p.g+'">'+S.repo[L]+'</a>':'<span class="tech" style="align-self:center;margin:0">'+S.priv[L]+'</span>')+'<a class="pill ghost" href="#contact" data-go>'+S.touch[L]+'</a><button class="pill ghost" type="button" data-close>'+S.close[L]+'</button></div>';
+  dlg.innerHTML='<small>'+p.c[L]+'</small><h3>'+p.n+'</h3><p>'+p.d[L]+'</p>'+(p.video?'<video class="demo-video" controls playsinline preload="metadata" poster="'+(p.fallbackImg||p.img)+'"><source src="'+p.video+'" type="video/mp4"></video><div class="video-note">Demo video</div>':'')+'<ul>'+p.b[L].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="tech">'+p.t+'</div><div class="row2">'+(p.g?'<a class="pill" target="_blank" rel="noopener" href="'+p.g+'">'+S.repo[L]+'</a>':'<span class="tech" style="align-self:center;margin:0">'+S.priv[L]+'</span>')+'<a class="pill ghost" href="#contact" data-go>'+S.touch[L]+'</a><button class="pill ghost" type="button" data-close>'+S.close[L]+'</button></div>';
   dlg.showModal()}
 dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.hasAttribute('data-close')||e.target.hasAttribute('data-go'))dlg.close()});
 function act(e,fn){var t=e.target.closest('[data-i]');if(!t)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}fn(+t.dataset.i)}
